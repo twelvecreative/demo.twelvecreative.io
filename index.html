@@ -159,6 +159,15 @@ ul.plain{list-style:none;margin:0;padding:0}
 .stage{background:var(--tile);border-radius:18px;padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;align-items:center;gap:14px}
 .stage .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex-wrap:wrap}
 .emw{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 14px 40px -22px rgba(0,0,0,.35);transition:max-width .25s}
+.emh span+b+span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emno{display:flex;gap:10px;padding:12px 16px;font-size:14px;color:var(--warn);background:var(--in);border-bottom:1px solid var(--line)}
+.emno svg{flex:none}
+.emall{max-height:250px;overflow:auto;padding:2px}
+.emstale{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bbc{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.fill img,.th img,.im img,.emi img,.gph img{width:100%;height:100%;object-fit:cover;display:block}
 .emh{padding:12px 16px;background:var(--in);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
 .emh b{display:block;color:var(--ink);font-size:15px}
 .emb{padding:28px 22px;text-align:center}
@@ -434,7 +443,7 @@ const R={
   folders:[['food','Food',148],['interior','Interior',36],['exterior','Exterior',22],['chef','Team and kitchen',41]],
   shoot:'Nov 18 shoot',shootN:64,
   photos:[['burger',0,'food',['burger','close-up','cheese']],['fries',4,'food',['fries','carton']],['shake',2,'food',['shake','seasonal']],['burger',1,'food',['burger','hero shot']],['interior',0,'interior',['counter','evening']],['chef',1,'chef',['cook','portrait']],['exterior',0,'exterior',['storefront','day']],['burger',3,'food',['burger','promo']],['fries',0,'food',['fries','side']],['shake',1,'food',['shake','pink']],['chef',2,'chef',['team']],['exterior',1,'exterior',['storefront','night']],['interior',1,'interior',['booths']]],
-  approvals:[{t:'Email · Smash Tuesday, Dec 8',m:'To Regulars and Lunch crowd · Tue 11:00 AM',ph:0,to:'email'},{t:'Instagram post · Game day bundle',m:'Posts Sat, Dec 12 at 9:00 AM',ph:1,to:'design'},{t:'Menu · Peppermint shake added',m:'Print menu and QR menu',ph:2,to:'menu'}],
+  approvals:[{t:'Instagram post · Game day bundle',m:'Posts Sat, Dec 12 at 9:00 AM',ph:1,to:'design'},{t:'Menu · Peppermint shake added',m:'Print menu and QR menu',ph:2,to:'menu'}],
   sendTo:[['Regulars and Lunch crowd',5520],['Lapsed guests',2236],['Everyone active',11094]],sendAt:'Tue, Dec 8 at 11:00 AM',
   emails:[
    {n:'Smash Tuesday',brief:'Remind locals about Smash Tuesday this week.',subj:['Two burgers. $15. Today only.','It’s Tuesday. You know what to do.','Smash Tuesday is on'],head:'SMASH TUESDAY',body:'Two smash burgers for $15, today until close. Dine in, pick up or order ahead.',btn:'Order ahead',ph:0},
@@ -491,7 +500,7 @@ const R={
   folders:[['food','Dishes',212],['interior','Dining room',48],['exterior','Exterior',14],['chef','Chef and brigade',57]],
   shoot:'Nov 22 shoot',shootN:88,
   photos:[['plate1',0,'food',['celeriac','overhead']],['plate2',4,'food',['scallop','overhead']],['dessert',2,'food',['chocolate','dessert']],['wine',1,'food',['pairing','glass']],['interior',0,'interior',['dining room','evening']],['chef',2,'chef',['chef','portrait']],['exterior',0,'exterior',['entrance','day']],['plate1',2,'food',['duck','overhead']],['plate2',0,'food',['oyster']],['chef',0,'chef',['brigade']],['interior',1,'interior',['table for two']],['dessert',4,'food',['pear','dessert']]],
-  approvals:[{t:'Email · Give an evening',m:'To Occasions guests · Tue, Dec 15',ph:3,to:'email'},{t:'Instagram post · The chef’s table',m:'Posts Sat, Dec 12 at 5:00 PM',ph:5,to:'design'},{t:'Menu · Winter tasting, version 3',m:'Print menu',ph:0,to:'menu'}],
+  approvals:[{t:'Instagram post · The chef’s table',m:'Posts Sat, Dec 12 at 5:00 PM',ph:5,to:'design'},{t:'Menu · Winter tasting, version 3',m:'Print menu',ph:0,to:'menu'}],
   sendTo:[['Occasions guests',902],['Private list and Wine pairing guests',1152],['Everyone active',3046]],sendAt:'Tue, Dec 15 at 4:00 PM',
   emails:[
    {n:'Give an evening',brief:'Offer a holiday gift dinner without sounding like a sale.',subj:['Give an evening','A dinner, wrapped','For someone who has everything'],head:'Give an evening',body:'A dinner for two with pairings, presented in a linen envelope and delivered by hand in Chicago.',btn:'Arrange a gift',ph:3},
@@ -559,7 +568,7 @@ const LESSONS=[
 const S={r:'smash'};
 try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
 if(!R[S.r])S.r='smash';
-function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},tab:{},rate:{},loc:{f:'all',done:{}},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+function reset(){const r=R[S.r];Object.assign(S,{dev:0,gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},tab:{},rate:{},loc:{f:'all',done:{}},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
 reset();S.tier=0;S.lesF='All';
 
 /* ================= drawings ================= */
@@ -579,8 +588,104 @@ function art(kind,r,v=0){
  if(kind==='chef')g=`<path d="M30 90c2-22 14-32 30-32s28 10 30 32z" fill="#fbfaf7"/><path d="M60 58v32" stroke="#e2dccf"/><circle cx="60" cy="44" r="13" fill="${v%2?'#8d5a3c':'#c98f6a'}"/><path d="M45 32c-6-10 6-18 15-12 9-6 21 2 15 12z" fill="#fff"/><rect x="47" y="28" width="26" height="6" fill="#fff"/><path d="M47 34h26" stroke="#e2dccf"/>`;
  return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="${bg}"/>${g}</svg>`;
 }
-const pic=(r,i)=>art(r.photos[i][0],r,r.photos[i][1]);
+const pic=(r,i)=>r.photos[i].src?`<img src="${r.photos[i].src}" alt="${r.photos[i][3].join(', ')}">`:art(r.photos[i][0],r,r.photos[i][1]);
 const folderName=(r,k)=>r.folders.find(f=>f[0]===k)[1];
+
+/* ================= brand book, photos and emails: one shared store =================
+   The Brand book and Photo library tabs own the data; the email creator only reads it.
+   Saved per restaurant in this browser, because the demo has no server. */
+const FONTS={anton:["'Anton',Impact,sans-serif",'Anton'],cormorant:["'Cormorant Garamond',Georgia,serif",'Cormorant Garamond'],georgia:['Georgia,serif','Georgia'],inter:['Inter,sans-serif','Inter'],jost:['Jost,Inter,sans-serif','Jost']};
+const START={
+ smash:{wordmark:'SMASH&CO.',font:'anton',body:'inter',caps:true,calm:false,never:['curated','experience','indulge'],prefer:['close-up','cheese'],avoid:['night'],cta:'Order ahead',link:'https://example.com/smash/order'},
+ maison:{wordmark:'Maison Lumière',font:'cormorant',body:'jost',caps:false,calm:true,never:['hurry','deal','don’t miss out','book now'],prefer:['overhead'],avoid:['portrait'],cta:'Reserve a table',link:'https://example.com/maison/reserve'}};
+const CKEY={},KEY='covers-data-1',D={};
+for(const r of Object.values(R)){
+ r.photos.forEach((p,i)=>{p.id='s'+i});
+ CKEY[r.id]=Object.fromEntries(Object.entries(r.c).map(([k,h])=>[k,r.colors.findIndex(q=>q[1]===h)]));
+ Object.assign(START[r.id],{v:2,col:r.colors.map(q=>q[1]),words:r.words,say:r.doSay,nsay:r.dontSay,rules:r.photoRules});
+ r.stock=r.photos;
+}
+const hexOk=h=>/^#[0-9a-f]{6}$/i.test(h);
+const list=v=>[...new Set(String(v).split(',').map(t=>t.trim()).filter(Boolean))];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(err){return false}};
+/* push the saved brand book and photos into the restaurant, so every screen uses them */
+function apply(id){
+ const r=R[id],b=D[id].book;
+ r.colors.forEach((q,i)=>{q[1]=b.col[i]});
+ for(const k in r.c)r.c[k]=b.col[CKEY[id][k]];
+ r.font=FONTS[b.font][0];r.body=FONTS[b.body][0];r.wordmark=x(b.wordmark);r.words=b.words.map(x);r.doSay=x(b.say);r.dontSay=x(b.nsay);r.photoRules=b.rules.map(x);
+ r.photos=[...r.stock,...D[id].photos.map(p=>Object.assign(['',0,p.f,p.tags.map(x)],{id:p.id,src:p.src}))];
+}
+const phIdx=(r,id)=>r.photos.findIndex(p=>p.id===id);
+
+/* what a brand book needs before anything can be written from it */
+function bookGaps(b){return [[b.wordmark,'a logo name'],[b.col.every(hexOk),'colours'],[b.words.length,'voice words'],[b.cta,'the usual button text']].filter(t=>!t[0]).map(t=>t[1])}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const neverRe=w=>new RegExp('(^|[^\\p{L}\\p{N}])'+reEsc(w).replace(/['’]/g,"['’]")+'(?![\\p{L}\\p{N}])','giu');
+const banned=(b,t)=>b.never.filter(w=>neverRe(w).test(t));
+/* words the brand never says are flagged, not cut out: cutting them would leave broken sentences */
+function voice(b,t){
+ return (b.calm?t.replace(/!+/g,'.').replace(/\.{2,}/g,'.'):t).trim();
+}
+const cased=(b,t)=>b.caps?t.toUpperCase():t;
+
+/* photos are chosen by tags first, then folder, then the brand's photography rules */
+const STOP=new Set('a an the and or of for to at in on with our your you is it this that from every new all two by as be are we before after today week'.split(' '));
+const stem=w=>w.replace(/ies$/,'y').replace(/(?<=[^s]{2})s$/,'');
+const toks=t=>new Set((t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>!STOP.has(w)&&w.length>1).map(stem));
+const FOLDW={food:'food dish menu dinner lunch brunch course eat meal plate tasting special',interior:'room dining evening seat table space reopen',exterior:'outside patio storefront open opening location street entrance',chef:'chef team kitchen cook staff hiring'};
+function rank(id,topic,more){
+ const r=R[id],b=D[id].book,main=toks(topic),rest=toks(more),fw=k=>[...toks(FOLDW[k])];
+ return r.photos.map((p,i)=>{
+  const tags=(p.src?D[id].photos.find(q=>q.id===p.id).tags:p[3]),low=tags.map(t=>t.toLowerCase());
+  const has=(t,set)=>[...toks(t)].some(w=>set.has(w)),hit=tags.filter(t=>has(t,main)||has(t,rest)),fold=fw(p[2]).some(w=>main.has(w)||rest.has(w));
+  const score=tags.reduce((a,t)=>a+(has(t,main)?4:has(t,rest)?2:0),0)+(fw(p[2]).some(w=>main.has(w))?3:fold?1:0);
+  const pre=b.prefer.filter(t=>low.includes(t.toLowerCase())),no=b.avoid.filter(t=>low.includes(t.toLowerCase()));
+  return {i,p,hit,fold,pre,no,score,ok:(hit.length||fold)&&!no.length};
+ }).sort((a,c)=>(c.ok-a.ok)||(c.score-a.score)||(c.pre.length-a.pre.length)||(!!c.p.src-!!a.p.src)||(c.i-a.i)*(a.p.src?1:-1));
+}
+
+/* the writer: sample ideas have finished copy, any other topic is laid out from the team's own words.
+   It never adds a fact, price or date that was not typed in. */
+function writeEmail(id,idea,topic,facts){
+ const r=R[id],b=structuredClone(D[id].book),gaps=bookGaps(b),old=D[id].draft;
+ if(gaps.length)return {err:'The brand book is missing '+gaps.join(', ')+'. Add it before writing an email.'};
+ const m=r.emails[idea],V=t=>voice(b,t),first=(facts.match(/^[^.!?\n]+[.!?]?/)||[''])[0].trim();
+ const own=m&&topic===m.n&&facts===m.body;
+ const subj=(own?m.subj:[topic,first.length&&first.length<=60?first.replace(/\.$/,''):topic+' at '+r.name,r.name+': '+topic]).map(V);
+ const best=rank(id,topic,own?m.brief+' '+facts:facts)[0],ph=best&&best.ok?best:null;
+ const why=ph?[ph.hit.length?'Matches '+ph.hit.join(', '):'From '+folderName(r,ph.p[2]),...(ph.pre.length?['brand book prefers '+ph.pre.join(', ')]:[])].join(' · '):'';
+ return {id:'e'+Date.now(),idea:own?idea:-1,topic,facts,book:b,subj:[...new Set(subj)].filter(Boolean),subject:subj[0],
+  pre:V(own?m.body.split('. ')[0]+'.':first),head:cased(b,V(own?m.head:topic)),body:V(facts),
+  btn:V(own&&b.cta===START[id].cta?m.btn:b.cta),url:b.link,ph:ph?ph.p.id:null,why,lay:b.calm?0:1,seg:old?old.seg:0,status:'draft'};
+}
+function checks(id,e){
+ const r=R[id],text=[e.subject,e.pre,e.head,e.body,e.btn].join(' \n '),bad=banned(e.book,text),shout=e.book.calm&&text.includes('!'),i=phIdx(r,e.ph);
+ return [
+  [!bad.length&&!shout,bad.length?`Uses “${x(bad.join('”, “'))}”, which the brand never says`:shout?'This brand does not use exclamation marks':'Follows the brand’s wording rules'],
+  [i>=0,i>=0?'Photo is from the library':'No suitable photo yet. Choose one or add one to the library'],
+  [e.subject.trim()&&e.head.trim()&&e.body.trim()&&e.btn.trim(),e.body.trim()?'Subject, headline, text and button are filled in':'Add the details this email should give. Nothing is made up for you'],
+  [/^https:\/\/[^\s.]+\.\S+$/.test(e.url),'Button opens a full https:// link']];
+}
+const ready=(id,e)=>checks(id,e).every(c=>c[0]);
+/* any edit after sending takes the approval away */
+function touch(){const d=D[S.r],e=d.draft;if(e.status!=='draft'){e.status='draft';d.queue=d.queue.filter(q=>q.id!==e.id);toast('Changed, so it needs approval again')}}
+const seg0=(r,e)=>r.sendTo[e.seg]||r.sendTo[0];
+
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const id in R)if(s[id]&&s[id].book&&s[id].draft&&s[id].book.col.every(hexOk)&&FONTS[s[id].book.font]&&FONTS[s[id].book.body])D[id]=s[id]}catch(err){}
+function seed(id){
+ D[id]={book:structuredClone(START[id]),photos:[],queue:[],draft:null};apply(id);
+ const m=R[id].emails[0],e=writeEmail(id,0,m.n,m.body);e.id='seed';e.status='waiting';D[id].draft=e;D[id].queue=[structuredClone(e)];
+}
+for(const id in R)if(D[id]){D[id].photos=D[id].photos.filter(p=>String(p.src).startsWith('data:image/'));apply(id)}else seed(id);
+
+/* approved emails show on the calendar */
+function calOf(r){
+ const q=D[r.id].queue,day=+(r.sendAt.match(/ (\d+) at/)||[0,8])[1];
+ const seedOk=q.some(e=>e.id==='seed'&&e.status==='approved');
+ return [...r.plan.cal.map(v=>v[3]==='Needs approval'&&v[2].toLowerCase().includes('email')&&seedOk?[...v.slice(0,3),'Scheduled',...v.slice(4)]:v),
+  ...q.filter(e=>e.status==='approved'&&e.id!=='seed').map(e=>[day,x(e.subject),'Email','Scheduled','Approved by the owner',seg0(r,e)[0]])].sort((a,b)=>a[0]-b[0]);
+}
 
 /* ================= helpers ================= */
 const PAL=['#0071e3','#1f8a4c','#7c5cd6','#b85f00','#c9366f','#0a7f90'];
@@ -595,7 +700,8 @@ const bars=rows=>{const mx=Math.max(...rows.map(v=>v[1]));return `<div class="ba
 function kpis(r){const p=r.rep;return [['People reached',fmt(p.reach),p.reachChg+'% vs Oct',1],[p.guestsLabel,fmt(p.guests),p.guestsChg+'% vs Oct',1],['Emails opened',p.open+'%',p.openChg+' pts vs Oct',1],['Sales from marketing',money(p.guests*p.avg),'at $'+p.avg.toFixed(p.avg%1?2:0)+' average check',0]].map((k,i)=>kpi(...k,i)).join('')}
 const dow=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(d+1)%7];
 const evk=s=>({'Scheduled':'acc','Needs approval':'warn'}[s]||'mute');
-const pending=r=>r.approvals.filter((a,i)=>!S.ap[i]).length;
+const waiting=r=>D[r.id].queue.filter(e=>e.status==='waiting');
+const pending=r=>r.approvals.filter((a,i)=>!S.ap[i]).length+waiting(r).length;
 let tt;function toast(t,sub){const el=$('#toast');el.innerHTML=x(t)+(sub?`<small>${x(sub)}</small>`:'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
 const DEMO='Demo only. Nothing was actually sent.';
 function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
@@ -629,12 +735,13 @@ function renderSide(){
 /* ================= screens ================= */
 function renderHome(){
  const r=R[S.r],hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
- const up=r.plan.cal.filter(c=>c[0]>=7).slice(0,3),n=pending(r),on=r.autos.filter((a,i)=>S.auto[i]??a[3]).length;
+ const up=calOf(r).filter(c=>c[0]>=7).slice(0,3),n=pending(r),on=r.autos.filter((a,i)=>S.auto[i]??a[3]).length;
  return head(gr+'.',`Monday, December 7 · Here is where ${x(r.name)} stands.`,`<a class="btn sec" href="#reports">November report</a><a class="btn" href="#email">New email</a>`)+`
  <div class="grid g4">${kpis(r)}</div>
  <div class="hl mt"><h3>November highlights</h3>${[['ads',`For every $1 spent on Meta ads, you made $${(r.rep.adRes*r.rep.avg/r.rep.adSpend).toFixed(2)}`],...r.rep.hi].map((h,i)=>`<div><span class="ic" style="--c:${PAL[[0,2,4][i]]}">${ico(h[0])}</span><span>${h[1]}</span></div>`).join('')}</div>
  <div class="grid gs mt">
   <div class="card"><div class="ch"><h3>Waiting for your OK</h3>${st(n?n+' to review':'All approved',n?'warn':'good')}</div>
+   ${D[r.id].queue.map(e=>`<div class="rowi apr"><span class="th">${phIdx(r,e.ph)<0?'':pic(r,phIdx(r,e.ph))}</span><span class="tx"><b>Email · ${x(e.subject)}</b><span>To ${seg0(r,e)[0]} · ${r.sendAt}</span></span>${e.status==='approved'?st('Approved','good'):`<button class="btn sec sm" data-act="emopen" data-id="${e.id}">Review</button><button class="btn sm" data-act="emok" data-id="${e.id}">Approve</button>`}</div>`).join('')}
    ${r.approvals.map((a,i)=>`<div class="rowi apr"><span class="th">${pic(r,a.ph)}</span><span class="tx"><b>${a.t}</b><span>${a.m}</span></span>${S.ap[i]?st('Approved','good'):`<a class="btn sec sm" href="#${a.to}">Review</a><button class="btn sm" data-act="approve" data-i="${i}">Approve</button>`}</div>`).join('')}
   </div>
   <div class="card"><div class="ch"><h3>From your marketing manager</h3>${AI('AI')}</div>
@@ -668,7 +775,7 @@ function renderAutomations(){
 
 function renderBrand(){
  const r=R[S.r],c=r.c,f=r.tier===3,it=f?'font-style:italic;font-weight:500;':'';
- return head('Brand book','The one guide every email, post, menu and ad is made from.',st('Version 2 · updated Nov 2026'))+`
+ return head('Brand book','The one guide every email, post, menu and ad is made from.',st('Version '+D[r.id].book.v)+'<button class="btn" data-act="bookedit">Edit brand book</button>')+`
  <div class="bhero" style="background:${c.paper};color:${c.ink}">
   <div><div style="font-family:${r.font};font-size:clamp(44px,7vw,84px);line-height:.95;${it}color:${f?c.ink:c.a}">${r.wordmark}</div>
    <p style="margin-top:14px;font-family:${r.body};font-size:16px;max-width:30em;opacity:.85">${r.enhance}</p></div>
@@ -681,20 +788,20 @@ function renderBrand(){
   <div class="card"><h3>Colour</h3><div class="swatches" style="margin-top:12px">${r.colors.map(s=>`<div class="swatch"><i style="background:${s[1]}"></i><div><b>${s[0]}</b><br><code>${s[1]}</code><br><span class="mute">${s[2]}</span></div></div>`).join('')}</div></div>
   <div class="card"><h3>Type</h3>
    <div style="font-family:${r.font};font-size:42px;line-height:1.05;margin-top:12px;${it}">${f?'Winter, in nine courses':'TWO BURGERS. $15.'}</div>
-   <div class="small" style="margin-top:4px">Headlines · ${f?'Cormorant Garamond':'Anton'}</div>
+   <div class="small" style="margin-top:4px">Headlines · ${FONTS[D[r.id].book.font][1]}</div>
    <p style="font-family:${r.body};margin-top:14px;font-size:16px">${f?'A slow dinner built around the season. Nine courses, optional pairings, about three hours.':'Smashed thin, crispy edges, double cheese, house sauce on a toasted potato bun.'}</p>
-   <div class="small" style="margin-top:4px">Body · ${f?'Jost':'Inter'}</div></div>
+   <div class="small" style="margin-top:4px">Body · ${FONTS[D[r.id].book.body][1]}</div></div>
   <div class="card"><h3>Voice</h3><div class="chips" style="margin-top:10px">${r.words.map(w=>`<span style="font-size:13px">${w}</span>`).join('')}</div>
-   <div class="say"><div><b style="color:var(--good)">We say</b>${r.doSay}</div><div><b style="color:var(--bad)">We never say</b>${r.dontSay}</div></div></div>
-  <div class="card"><h3>Photography</h3><ul class="plain" style="margin-top:6px">${r.photoRules.map(t=>ck(1,t)).join('')}</ul></div>
+   <div class="say"><div><b style="color:var(--good)">We say</b>${r.doSay}</div><div><b style="color:var(--bad)">We never say</b>${r.dontSay}</div></div>${D[r.id].book.never.length?`<p class="small" style="margin-top:10px">Kept out of every email: ${x(D[r.id].book.never.join(', '))}</p>`:''}</div>
+  <div class="card"><h3>Photography</h3><ul class="plain" style="margin-top:6px">${r.photoRules.map(t=>ck(1,t)).join('')}</ul><p class="small" style="margin-top:8px">Emails prefer photos tagged ${x(D[r.id].book.prefer.join(', ')||'anything')} and skip ${x(D[r.id].book.avoid.join(', ')||'none')}.</p></div>
  </div>`;
 }
 
 function renderPhotos(){
- const r=R[S.r],total=r.folders.reduce((a,f)=>a+f[2],0),d=X2[S.r].loc;
- const fl=[['all','All',total],...r.folders];
- const list=r.photos.map((p,i)=>[p,i]).filter(v=>S.fold==='all'||v[0][2]===S.fold);
- return head('Photo library','Photographers upload by link. Every photo is sorted and tagged.',`<button class="btn" data-act="uplink">Send upload link</button>`)+tabs(['Library','Photographers near you','People you’ve used'])+tabv(`
+ const r=R[S.r],mine=D[r.id].photos,fo=r.folders.map(f=>[f[0],f[1],f[2]+mine.filter(p=>p.f===f[0]).length]),total=fo.reduce((a,f)=>a+f[2],0),d=X2[S.r].loc;
+ const fl=[['all','All',total],...fo];
+ const list=r.photos.map((p,i)=>[p,i]).filter(v=>S.fold==='all'||v[0][2]===S.fold).sort((a,b)=>!!b[0].src-!!a[0].src);
+ return head('Photo library','Photographers upload by link. Every photo is sorted and tagged.',`<button class="btn sec" data-act="uplink">Send upload link</button><button class="btn" data-act="photoadd">Add a photo</button>`)+tabs(['Library','Photographers near you','People you’ve used'])+tabv(`
  <div class="card mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--good)">${ico('auto')}</span><span style="flex:1;min-width:200px"><b>${r.shoot}: ${r.shootN} photos sorted automatically</b></span>${AI('Tagged by AI')}</div>
  <div class="mt"><div class="seg" role="group" aria-label="Folder">${fl.map(t=>`<button data-act="fold" data-k="${t[0]}" aria-pressed="${S.fold===t[0]}">${t[1]} <span class="mute">${t[2]}</span></button>`).join('')}</div></div>
  <div class="pgrid">${list.map(v=>`<button class="pt" data-act="photo" data-i="${v[1]}" aria-label="Open photo"><span class="im">${pic(r,v[1])}</span><span class="ptm"><b>${folderName(r,v[0][2])}</b><span class="chips">${v[0][3].map(t=>`<span>${t}</span>`).join('')}</span></span></button>`).join('')}</div>
@@ -707,42 +814,110 @@ function renderPhotos(){
   <button class="btn sec sm" data-act="addvendor" style="margin-top:12px">+ Add someone</button></div>`);
 }
 
-function emailHTML(r,pr,ph){
- const c=r.c,f=r.tier===3,it=f?'font-style:italic;font-weight:500;':'';
- return `<div class="emb" style="background:${c.paper};color:${c.ink};font-family:${r.body}">
-  <div style="font-family:${r.font};font-size:20px;${it}color:${f?c.ink:c.a}">${r.wordmark}</div>
-  <div class="emi">${pic(r,ph)}</div>
-  <div style="font-family:${r.font};font-size:${f?'40px':'46px'};line-height:1;${it}">${pr.head}</div>
-  <p style="margin:12px auto 20px;max-width:26em;font-size:16px">${pr.body}</p>
-  <span class="emc" style="border-radius:${f?0:99}px;background:${f?c.ink:c.a};color:${f?c.paper:'#fff'};${f?'letter-spacing:.04em;font-size:14px':''}">${pr.btn}</span>
-  <div style="margin-top:24px;font-size:12px;opacity:.6">${x(r.name)} · ${r.city} · Unsubscribe</div></div>`;
+function ink(bg){const l=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*l[0]+.7152*l[1]+.0722*l[2]>.3?'#111111':'#ffffff'}
+function emailHTML(r,e){
+ const b=e.book,c=Object.fromEntries(Object.entries(CKEY[r.id]).map(([k,i])=>[k,b.col[i]])),f=r.tier===3,i=phIdx(r,e.ph);
+ const it=b.font==='cormorant'?'font-style:italic;font-weight:500;':'',hf=FONTS[b.font][0],bt=f?c.ink:c.a;
+ const img=i<0?'':`<div class="emi">${pic(r,i)}</div>`,hd=`<div style="font-family:${hf};font-size:${b.font==='anton'?46:40}px;line-height:1;overflow-wrap:anywhere;${it}">${x(e.head)}</div>`;
+ return `<div class="emb" style="background:${c.paper};color:${c.ink};font-family:${FONTS[b.body][0]}">
+  <div style="font-family:${hf};font-size:20px;${it}color:${f?c.ink:c.a}">${x(b.wordmark)}</div>
+  ${e.lay?hd.replace('style="','style="margin-top:18px;')+img:img+hd}
+  <p style="margin:12px auto 20px;max-width:26em;font-size:16px;white-space:pre-line">${x(e.body)}</p>
+  <span class="emc" style="border-radius:${f?0:99}px;background:${bt};color:${ink(bt)};${f?'letter-spacing:.04em;font-size:14px':''}">${x(e.btn)}</span>
+  <div style="margin-top:24px;font-size:12px;opacity:.7">${x(r.name)} · ${r.city} · Unsubscribe</div></div>`;
 }
+const EST={draft:['Draft','mute'],waiting:['Waiting for approval','warn'],approved:['Approved','good']};
+const emPrev=(r,e)=>`<div class="emh"><span>Subject</span><b>${x(e.subject)}</b><span>${x(e.pre)}</span></div>${phIdx(r,e.ph)<0?`<div class="emno">${ico('warn')}<span><b>No photo in the library fits this email.</b> Choose one on the left, or <a href="#photos">add one</a>. Nothing was made up.</span></div>`:''}${emailHTML(r,e)}`;
+function emChecks(r,e){
+ const to=seg0(r,e),dns=r.rep.list.total-r.rep.list.active;
+ return checks(r.id,e).map(c=>ck(c[0],c[1])).join('')+ck(1,`Goes to ${fmt(to[1])} people`)+ck(1,`${fmt(dns)} on do-not-send are skipped`);
+}
+const emActs=(r,e)=>`${st(...EST[e.status])}<button class="btn sec" data-act="emtest">Send me a test</button><button class="btn" data-act="emsend"${e.status==='draft'&&ready(r.id,e)?'':' disabled'}>Send for approval</button>`;
+function emLive(){const r=R[S.r],e=D[S.r].draft;$('#emprev').innerHTML=emPrev(r,e);$('#emchk').innerHTML=emChecks(r,e);$('.ph .acts').innerHTML=emActs(r,e)}
 function renderEmail(){
- const r=R[S.r],e=S.em,pr=r.emails[e.p],to=r.sendTo[e.seg],dns=r.rep.list.total-r.rep.list.active;
- return head('Email creator','Pick an idea. It is written and designed from the brand book.',`<button class="btn sec" data-act="emtest">Send me a test</button><button class="btn" data-act="emsend">Send for approval</button>`)+`
+ const r=R[S.r],d=D[S.r],e=d.draft,b=d.book,stale=e.book.v!==b.v;
+ const inp=(k,label,max)=>`<label class="fl" for="em-${k}">${label}</label><input class="in" id="em-${k}" data-em="${k}" maxlength="${max}" value="${x(e[k])}">`;
+ const order=rank(r.id,e.topic,e.facts);
+ return head('Email creator','Say what it is about. The words, look and photo come from the brand book and photo library.',emActs(r,e))+`
+ ${stale?`<div class="card emstale"><span><b>The brand book changed to version ${b.v}.</b> This email still uses version ${e.book.v}.</span><button class="btn sm" data-act="emwrite">Write again with version ${b.v}</button></div>`:''}
  <div class="grid gc">
   <div class="grid">
    <div class="card"><span class="fl">What is this email about?</span>
-    ${r.emails.map((m,i)=>`<button class="opt" data-act="empre" data-i="${i}" aria-pressed="${i===e.p}"><span><b>${m.n}</b><small>${m.brief}</small></span></button>`).join('')}
-    <div class="chips" style="margin-top:12px"><span>Brand book v2</span><span>Voice: ${r.words.join(', ').toLowerCase()}</span></div></div>
+    ${r.emails.map((m,i)=>`<button class="opt" data-act="empre" data-i="${i}" aria-pressed="${i===e.idea}"><span><b>${m.n}</b><small>${m.brief}</small></span></button>`).join('')}
+    <label class="fl" for="em-topic">Or your own topic</label><input class="in" id="em-topic" maxlength="60" value="${x(e.idea<0?e.topic:'')}" placeholder="Hot honey chicken is back">
+    <label class="fl" for="em-facts">Details to include</label><textarea class="in" id="em-facts" rows="3" maxlength="600" placeholder="Dates, prices and the offer, in your own words">${x(e.idea<0?e.facts:'')}</textarea>
+    <button class="btn" data-act="emwrite" data-own="1" style="margin-top:12px;width:100%">Write email</button>
+    <p class="small" style="margin-top:8px">Writing again replaces your edits. In this demo, your own topic is laid out from your words. The live platform will write it with AI.</p>
+    <div class="chips" style="margin-top:12px"><a href="#brand"><span>Brand book v${e.book.v}</span></a><span>Voice: ${x(e.book.words.join(', ').toLowerCase())}</span></div></div>
    <div class="card"><span class="fl">Photo, from the library</span>
-    <div class="strip">${r.photos.slice(0,8).map((p,i)=>`<button data-act="emph" data-i="${i}" aria-pressed="${i===e.ph}" aria-label="Use photo ${i+1}" class="fill">${pic(r,i)}</button>`).join('')}</div></div>
+    <p class="small" style="margin-bottom:8px">${e.why?x(e.why):'Best matches come first.'}</p>
+    <div class="strip emall">${order.map(o=>`<button data-act="emph" data-i="${o.i}" aria-pressed="${o.p.id===e.ph}" aria-label="Use photo: ${o.p[3].join(', ')}" title="${o.p[3].join(', ')}" class="fill">${pic(r,o.i)}</button>`).join('')}</div></div>
    <div class="card"><label class="fl" for="emseg">Send to</label>
     <select class="in" id="emseg">${r.sendTo.map((s,i)=>`<option value="${i}"${i===e.seg?' selected':''}>${s[0]} (${fmt(s[1])})</option>`).join('')}</select>
     <span class="fl">When</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${r.sendAt}</b><span>The time this group opens most</span></span></div></div>
   </div>
   <div class="grid">
    <div class="stage">
-    <div class="bar2">${AI('Written from the brand book')}${seg('emdev',['Desktop','Phone'],e.dev,'Preview size')}</div>
-    <div class="emw" style="max-width:${e.dev?340:600}px"><div class="emh"><span>Subject</span><b>${pr.subj[e.s]}</b></div>${emailHTML(r,pr,e.ph)}</div>
+    <div class="bar2">${AI('Built from the brand book')}${seg('emdev',['Desktop','Phone'],S.dev,'Preview size')}</div>
+    <div class="emw" id="emprev" style="max-width:${S.dev?340:600}px">${emPrev(r,e)}</div>
    </div>
    <div class="grid g2">
-    <div class="card"><span class="fl">Subject line</span>${pr.subj.map((s,i)=>`<button class="opt" data-act="emsubj" data-i="${i}" aria-pressed="${i===e.s}">${s}</button>`).join('')}</div>
-    <div class="card"><span class="fl">Checked before it goes out</span><ul class="plain">
-     ${ck(1,'Matches the brand voice')}${ck(1,'Photo is from the library')}${ck(1,`Goes to ${fmt(to[1])} people`)}${ck(1,`${fmt(dns)} on do-not-send are skipped`)}</ul></div>
+    <div class="card"><span class="fl">Edit the email</span>
+     ${e.subj.map((s,i)=>`<button class="opt" data-act="emsubj" data-i="${i}" aria-pressed="${s===e.subject}">${x(s)}</button>`).join('')}
+     ${inp('subject','Subject line',120)}${inp('pre','Preview text',150)}${inp('head','Headline',80)}
+     <label class="fl" for="em-body">Text</label><textarea class="in" id="em-body" data-em="body" rows="4" maxlength="1200">${x(e.body)}</textarea>
+     ${inp('btn','Button text',40)}${inp('url','Button link',300)}
+     <span class="fl">Layout</span>${seg('emlay',['Photo first','Headline first'],e.lay,'Layout')}</div>
+    <div class="card"><span class="fl">Checked before it goes out</span><ul class="plain" id="emchk">${emChecks(r,e)}</ul></div>
    </div>
   </div>
  </div>`;
+}
+
+function bookModal(){
+ const r=R[S.r],b=D[S.r].book,t=(k,l,v,h='')=>`<label class="fl" for="bb-${k}">${l}</label><input class="in" id="bb-${k}" name="${k}" value="${x(v)}">${h?`<p class="small" style="margin-top:4px">${h}</p>`:''}`;
+ const sel=(k,l,v)=>`<div><label class="fl" for="bb-${k}">${l}</label><select class="in" id="bb-${k}" name="${k}">${Object.entries(FONTS).map(([id,q])=>`<option value="${id}"${id===v?' selected':''}>${q[1]}</option>`).join('')}</select></div>`;
+ const chk=(k,l,v)=>`<label class="bbc"><input type="checkbox" name="${k}"${v?' checked':''}> ${l}</label>`;
+ modal(`<form id="bookf"><h2>Edit the brand book</h2><p class="mute" style="margin-top:6px">Saving makes version ${b.v+1}. New emails follow it. Emails already written keep the version they used.</p>
+  ${t('wordmark','Logo name',b.wordmark)}
+  <span class="fl">Colours</span><div class="bbg">${r.colors.map((q,i)=>`<label class="bbc"><input type="color" name="col${i}" value="${b.col[i]}"> ${q[0]}</label>`).join('')}</div>
+  <div class="bbg">${sel('font','Headline type',b.font)}${sel('body','Body type',b.body)}</div>
+  ${t('words','Voice, in a few words',b.words.join(', '),'Separate with commas.')}
+  ${t('say','We say',b.say)}${t('nsay','We never say',b.nsay)}
+  ${t('never','Words to keep out of every email',b.never.join(', '),'Separate with commas. An email that uses one cannot go for approval.')}
+  <div style="margin-top:12px">${chk('caps','Headlines in capitals',b.caps)}${chk('calm','No exclamation marks',b.calm)}</div>
+  ${t('cta','Usual button text',b.cta)}${t('link','Usual button link',b.link)}
+  <label class="fl" for="bb-rules">Photography rules, one per line</label><textarea class="in" id="bb-rules" name="rules" rows="3">${x(b.rules.join('\n'))}</textarea>
+  ${t('prefer','Prefer photos tagged',b.prefer.join(', '))}${t('avoid','Never choose photos tagged',b.avoid.join(', '),'The email creator picks photos by these tags.')}
+  <div class="acts" style="margin-top:16px"><button class="btn">Save brand book</button><button type="button" class="btn sec" data-act="close">Cancel</button><button type="button" class="btn sec" data-act="bookreset">Restore sample</button></div></form>`);
+}
+function saveBook(f){
+ const v=k=>f.elements[k].value.trim(),d=D[S.r],before=JSON.stringify({...d.book,v:0});
+ const next={...d.book,wordmark:v('wordmark'),col:d.book.col.map((h,i)=>v('col'+i)),font:v('font'),body:v('body'),words:list(v('words')),say:v('say'),nsay:v('nsay'),never:list(v('never')),caps:f.elements.caps.checked,calm:f.elements.calm.checked,cta:v('cta'),link:v('link'),rules:v('rules').split('\n').map(t=>t.trim()).filter(Boolean),prefer:list(v('prefer')),avoid:list(v('avoid'))};
+ closeModal();
+ if(JSON.stringify({...next,v:0})===before)return;
+ next.v=d.book.v+1;d.book=next;apply(S.r);const ok=save();re();
+ toast('Brand book is now version '+next.v,ok?'New emails will follow it.':'This browser could not save it. It will be lost on refresh.');
+}
+function photoModal(){
+ const r=R[S.r];
+ modal(`<form id="photof"><h2>Add a photo</h2><p class="mute" style="margin-top:6px">It joins ${x(r.name)}’s library and can be used in the next email.</p>
+  <label class="fl" for="pf-file">Photo</label><input class="in" id="pf-file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required>
+  <label class="fl" for="pf-f">Folder</label><select class="in" id="pf-f" name="f">${r.folders.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('')}</select>
+  <label class="fl" for="pf-tags">What it shows</label><input class="in" id="pf-tags" name="tags" required maxlength="120" placeholder="hot honey chicken, close-up"><p class="small" style="margin-top:4px">Separate with commas. The email creator matches the topic to these words.</p>
+  <div class="acts" style="margin-top:16px"><button class="btn">Add photo</button><button type="button" class="btn sec" data-act="close">Cancel</button></div></form>`);
+}
+async function savePhoto(f){
+ const id=S.r,file=f.elements.file.files[0],tags=list(f.elements.tags.value),fold=f.elements.f.value;
+ if(!file||!tags.length)return;
+ try{
+  const im=await createImageBitmap(file),k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+  cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+  D[id].photos.push({id:'u'+Date.now(),f:fold,tags,src:cv.toDataURL('image/jpeg',.8)});
+ }catch(err){toast('That file could not be opened as a photo');return}
+ if(!save()){D[id].photos.pop();toast('This browser’s storage is full','Remove an added photo and try again.');return}
+ apply(id);closeModal();re();toast('Photo added to the library');
 }
 
 function gfx(r,o){
@@ -821,18 +996,18 @@ function menuSend(text,k){
 }
 
 function renderPlan(){
- const r=R[S.r],pl=r.plan,c=r.c,f=r.tier===3;
- if(S.sel==null)S.sel=Math.max(0,pl.cal.findIndex(v=>v[3]==='Needs approval'));
- const ev=pl.cal[S.sel],cells=[];
+ const r=R[S.r],pl=r.plan,cal=calOf(r),c=r.c,f=r.tier===3;
+ if(S.sel==null)S.sel=Math.max(0,cal.findIndex(v=>v[3]==='Needs approval'));
+ const ev=cal[S.sel]||cal[0],cells=[];
  for(let i=0;i<35;i++){const d=i-1;if(d<1||d>31){cells.push('<div class="dc off"></div>');continue}
-  cells.push(`<div class="dc${d===7?' today':''}"><span class="dn">${d}</span>${pl.cal.map((v,j)=>v[0]===d?`<button class="evb ${evk(v[3])}${j===S.sel?' sel':''}" data-act="ev" data-i="${j}"><span>${v[1]}</span></button>`:'').join('')}</div>`)}
+  cells.push(`<div class="dc${d===7?' today':''}"><span class="dn">${d}</span>${cal.map((v,j)=>v[0]===d?`<button class="evb ${evk(v[3])}${j===S.sel?' sel':''}" data-act="ev" data-i="${j}"><span>${v[1]}</span></button>`:'').join('')}</div>`)}
  return head('Campaigns','December’s plan. Nothing goes out without an OK.',st(r.tierName,'acc'))+`
  <div class="card"><div class="grid g2" style="align-items:center"><div><h3>The approach for ${x(r.name)}</h3><p class="mute" style="margin-top:6px">${pl.approach}</p></div>
   <div><div class="scale" aria-hidden="true"><b style="left:${8+r.tier*28}%"></b></div><div class="ticks"><span>Promotion led</span><span>Brand led</span></div></div></div></div>
  <div class="grid gs mt" style="align-items:start">
   <div class="card"><div class="ch"><h3>December 2026</h3><span class="chips"><span style="color:var(--warn)">Needs approval</span><span style="color:var(--acc)">Scheduled</span><span style="color:var(--mute)">Sent or draft</span></span></div>
    <div class="calg">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dw">${d}</div>`).join('')}${cells.join('')}</div>
-   <div class="evl">${pl.cal.map((v,j)=>`<button data-act="ev" data-i="${j}" style="${j===S.sel?'box-shadow:0 0 0 2px var(--acc)':''}"><span class="d">${v[0]}<small>${dow(v[0])}</small></span><b style="font-size:14px">${v[1]}</b>${st(v[3],evk(v[3]))}</button>`).join('')}</div></div>
+   <div class="evl">${cal.map((v,j)=>`<button data-act="ev" data-i="${j}" style="${j===S.sel?'box-shadow:0 0 0 2px var(--acc)':''}"><span class="d">${v[0]}<small>${dow(v[0])}</small></span><b style="font-size:14px">${v[1]}</b>${st(v[3],evk(v[3]))}</button>`).join('')}</div></div>
   <div class="grid">
    <div class="card"><div class="ch"><span class="small">${dow(ev[0])}, December ${ev[0]}</span>${st(ev[3],evk(ev[3]))}</div><h3>${ev[1]}</h3>
     <div class="chips" style="margin:10px 0">${ev[2].split(', ').map(t=>`<span>${t}</span>`).join('')}</div>
@@ -1047,7 +1222,7 @@ function renderSms(){
   <div class="grid">
    <div class="card"><span class="fl">What is this text about?</span>
     ${d.msgs.map((q,i)=>`<button class="opt" data-act="smpick" data-i="${i}" aria-pressed="${i===S.sm.p}"><span><b>${q.n}</b><small>${q.brief}</small></span></button>`).join('')}
-    <div class="chips" style="margin-top:12px"><span>Brand book v2</span><span>Voice: ${r.words.join(', ').toLowerCase()}</span></div></div>
+    <div class="chips" style="margin-top:12px"><span>Brand book v${D[r.id].book.v}</span><span>Voice: ${r.words.join(', ').toLowerCase()}</span></div></div>
    <div class="card"><span class="fl">Send to</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${m.to}${m.cnt?' ('+fmt(m.cnt)+')':''}</b><span>Opted in to texts only</span></span></div>
     <span class="fl">When</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${m.when}</b><span>${m.why}</span></span></div></div>
    <div class="card"><span class="fl">Checked before it goes out</span><ul class="plain">${d.rules.map(t=>ck(1,t)).join('')}</ul></div>
@@ -1176,6 +1351,7 @@ function route(keep){
  if(!NYE.shown&&v!=='how'&&!np){NYE.shown=true;setTimeout(nyeModal,700)}
 }
 const re=()=>route(true);
+function emNew(idea,topic,facts){const e=writeEmail(S.r,idea,topic,facts);if(e.err){toast(e.err);return}D[S.r].draft=e;save();re()}
 const chatEnd=()=>{const m=$('#msgs');if(m)m.lastElementChild.scrollIntoView({block:'nearest'})};
 const ACT={
  side(){$('#side').classList.toggle('open')},
@@ -1185,8 +1361,12 @@ const ACT={
  ask(d){const q=R[S.r].mgr.qa[d.i];S.chat.push({w:'u',t:x(q[0])},{w:'m',t:q[1]});re();chatEnd()},
  auto(d){const a=R[S.r].autos[d.i];S.auto[d.i]=!(S.auto[d.i]??a[3]);re()},
  fold(d){S.fold=d.k;re()},
- photo(d){const r=R[S.r],i=+d.i,p=r.photos[i];modal(`<div class="fill" style="aspect-ratio:4/3;border-radius:14px;overflow:hidden">${pic(r,i)}</div><h3 style="margin-top:14px">IMG_${String(412+i*7).padStart(4,'0')}.jpg</h3><p class="small">${r.shoot} · filed under ${folderName(r,p[2])}</p><div class="chips" style="margin:10px 0 16px">${p[3].map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><button class="btn" data-act="useem" data-i="${i}">Use in an email</button><button class="btn sec" data-act="usegx" data-i="${i}">Use in a graphic</button><button class="btn sec" data-act="close">Close</button></div>`)},
- useem(d){S.em.ph=+d.i;closeModal();location.hash='email'},
+ photo(d){const r=R[S.r],i=+d.i,p=r.photos[i];modal(`<div class="fill" style="aspect-ratio:4/3;border-radius:14px;overflow:hidden">${pic(r,i)}</div><h3 style="margin-top:14px">${p.src?'Added photo':`IMG_${String(412+i*7).padStart(4,'0')}.jpg`}</h3><p class="small">${p.src?'Added here':r.shoot} · filed under ${folderName(r,p[2])}</p><div class="chips" style="margin:10px 0 16px">${p[3].map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><button class="btn" data-act="useem" data-i="${i}">Use in an email</button><button class="btn sec" data-act="usegx" data-i="${i}">Use in a graphic</button>${p.src?`<button class="btn sec" data-act="photodel" data-id="${p.id}">Remove</button>`:''}<button class="btn sec" data-act="close">Close</button></div>`)},
+ useem(d){touch();const e=D[S.r].draft;e.ph=R[S.r].photos[+d.i].id;e.why='You chose this photo.';save();closeModal();location.hash='email'},
+ photoadd(){photoModal()},
+ photodel(d){D[S.r].photos=D[S.r].photos.filter(p=>p.id!==d.id);if(S.gx.ph>=R[S.r].photos.length-1)S.gx.ph=0;apply(S.r);save();closeModal();re();toast('Photo removed')},
+ bookedit(){bookModal()},
+ bookreset(){const d=D[S.r];d.book={...structuredClone(START[S.r]),v:d.book.v+1};apply(S.r);save();closeModal();re();toast('Sample brand book restored')},
  usegx(d){S.gx.ph=+d.i;closeModal();location.hash='design'},
  uplink(){const r=R[S.r];modal(`<h2>Upload link for your photographer</h2><p class="mute" style="margin-top:6px">Send this link. No account or app is needed.</p><div class="linkbox"><code id="ulink">covers.demo/u/${r.id}-december</code><button class="btn sm" data-act="copy">Copy</button></div><ul class="plain">${ck(1,'The photographer opens the link and drops in the photos.')}${ck(1,`Each photo is sorted into ${r.folders.map(f=>f[1]).join(', ')}.`)}${ck(1,'Tags are added, so emails and graphics can find the right shot.')}</ul><div class="acts" style="margin-top:14px"><button class="btn sec" data-act="close">Done</button></div>`)},
  copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
@@ -1212,12 +1392,20 @@ const ACT={
  wbview(){toast('A preview link would open here','Demo only.')},
  wbpub(){toast('Changes would go live now','Demo only. Nothing was published.')},
  nyesend(){NYE.sent=true;nyeModal();toast('Menu sent to your marketing manager',DEMO)},
- empre(d){const e=S.em;e.p=+d.i;e.s=0;e.ph=R[S.r].emails[e.p].ph;re()},
- emsubj(d){S.em.s=+d.i;re()},
- emph(d){S.em.ph=+d.i;re()},
- emdev(d){S.em.dev=+d.i;re()},
+ empre(d){const m=R[S.r].emails[+d.i];emNew(+d.i,m.n,m.body)},
+ emwrite(d){
+  const e=D[S.r].draft,t=$('#em-topic').value.trim(),f=$('#em-facts').value.trim();
+  if(!d.own){emNew(e.idea,e.topic,e.facts);return}
+  if(!t){toast('Type a topic first, or pick an idea above');$('#em-topic').focus();return}
+  emNew(-1,t,f)},
+ emsubj(d){touch();const e=D[S.r].draft;e.subject=e.subj[+d.i];save();re()},
+ emph(d){touch();const e=D[S.r].draft;e.ph=R[S.r].photos[+d.i].id;e.why='You chose this photo.';save();re()},
+ emlay(d){touch();D[S.r].draft.lay=+d.i;save();re()},
+ emdev(d){S.dev=+d.i;re()},
  emtest(){toast('A test email would go to you now',DEMO)},
- emsend(){toast('Sent to the owner for approval',DEMO)},
+ emsend(){const d=D[S.r],e=d.draft;if(e.status!=='draft'||!ready(S.r,e))return;e.status='waiting';d.queue=[structuredClone(e),...d.queue.filter(q=>q.id!==e.id)];save();re();toast('Waiting for approval on Home',DEMO)},
+ emopen(d){const q=D[S.r].queue.find(e=>e.id===d.id);D[S.r].draft=structuredClone(q);save();location.hash='email'},
+ emok(d){const s=D[S.r],q=s.queue.find(e=>e.id===d.id);if(!ready(S.r,q)){toast('This email needs a fix first','Open Review to see what is missing.');return}q.status='approved';if(s.draft.id===q.id)s.draft.status='approved';save();re();toast('Approved. It is on the calendar now.',DEMO)},
  gxpre(d){const p=R[S.r].gfx[d.i];Object.assign(S.gx,{head:p[0],sub:p[1],ph:p[2]});re()},
  gxlay(d){S.gx.l=+d.i;re()},
  gxph(d){S.gx.ph=+d.i;re()},
@@ -1255,12 +1443,15 @@ document.addEventListener('click',ev=>{
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal()});
 document.addEventListener('input',ev=>{
  const t=ev.target;
+ if(t.dataset.em){touch();D[S.r].draft[t.dataset.em]=t.value;save();emLive()}
  if(t.id==='gx-head'||t.id==='gx-sub'){S.gx[t.id==='gx-head'?'head':'sub']=t.value;$('#gxprev').innerHTML=gfx(R[S.r],S.gx)}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='emseg'){S.em.seg=+ev.target.value;re()}
+document.addEventListener('change',ev=>{if(ev.target.id==='emseg'){touch();D[S.r].draft.seg=+ev.target.value;save();re()}
  if(ev.target.id==='mnfile'&&ev.target.files[0]){S.mn.file=ev.target.files[0].name;S.mn.draft=$('#mnin').value;re();$('#mnin').focus({preventScroll:true})}});
 document.addEventListener('submit',ev=>{
  ev.preventDefault();
+ if(ev.target.id==='bookf'){saveBook(ev.target);return}
+ if(ev.target.id==='photof'){savePhoto(ev.target);return}
  if(ev.target.id==='mnf'){menuSend($('#mnin').value);return}
  if(ev.target.id==='askf'){const v=$('#askin').value.trim();if(!v)return;S.chat.push({w:'u',t:x(v)},{w:'m',t:'This demo answers the four questions above. In the live platform I answer from your own numbers.'});re();chatEnd()}
 });
